@@ -70,7 +70,6 @@ figcaption{position:absolute;right:0;bottom:0;background:rgba(0,0,0,.55);color:#
 .who{font-size:13px;color:var(--mute);min-height:1.2em}
 .vote{margin-top:auto;min-height:46px;border-radius:14px;border:2px solid var(--pine);background:transparent;color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}
 .card.on .vote{background:var(--red);border-color:var(--red);color:#fff}
-#paste{width:100%;min-height:120px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:15px/1.4 Nunito,sans-serif;padding:12px;margin:0 0 10px}
 .ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
 .shopbar{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
 #shoplist{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
@@ -113,7 +112,7 @@ footer{max-width:1240px;margin:auto;padding:20px 16px;color:var(--mute);font-siz
 </svg>
 <div class="in">
 <h1>Christmas menu vote</h1>
-<p>Cooking for 4 adults and 4 kids (ages 4 to 9) over three days. The four adults vote. Every dish is kid-friendly: no alcohol, chilli or coffee. Tap your name, pick one dish for each meal, then tap <b>Send on WhatsApp</b> and send it to our group. Please vote by the evening of 22 Dec so we can shop on the 23rd.</p>
+<p>Cooking for 4 adults and 4 kids (ages 4 to 9) over three days. The four adults vote. Every dish is kid-friendly: no alcohol, chilli or coffee. Tap your name, pick one dish for each meal, then tap <b>Save my vote</b>. Everyone's votes show up on this page. Please vote by the evening of 22 Dec so we can shop on the 23rd.</p>
 <p class="nm" id="nmq">Who's voting? Tap your name</p>
 <div class="people" id="people" role="group" aria-labelledby="nmq"></div>
 </div>
@@ -122,17 +121,10 @@ footer{max-width:1240px;margin:auto;padding:20px 16px;color:var(--mute);font-siz
 <div class="stripe" aria-hidden="true"></div>
 <nav><div class="scroll" id="nav"></div></nav>
 <main id="meals"></main>
-<section id="tally">
-<h2>Count the votes</h2>
-<p class="sub">For Kostadin: when the votes arrive on WhatsApp, copy the messages from the chat (several at once is fine), paste them here and tap <b>Count votes</b>. The vote counts, the "Leading" badges and the shopping list then show everyone's picks. Pasting a newer vote from the same person replaces their old one.</p>
-<textarea id="paste" rows="5" placeholder="Paste the WhatsApp vote messages here"></textarea>
-<div class="shopbar"><button type="button" class="btn save" id="countbtn">Count votes</button><button type="button" class="btn ghost" id="clearbtn">Clear counted votes</button></div>
-<p id="tallystate" class="sub"></p>
-</section>
 <section id="shop">
 <h2>Shopping list</h2>
-<p class="sub">Made from the dish leading each vote, and it updates as people vote. We're 4 adults and 4 kids, about 6 adult portions, so each recipe says how much to make. Tick things off as you shop, or send the list to the group.</p>
-<div class="shopbar"><button type="button" class="btn save" id="copyshop">Copy list</button><a class="btn wa" id="washop" href="https://wa.me/" target="_blank" rel="noopener">Send list on WhatsApp</a></div>
+<p class="sub">Made from the dish leading each vote, and it updates as people vote. We're 4 adults and 4 kids, about 6 adult portions, so each recipe says how much to make. Tick things off as you shop: everyone sees the ticks.</p>
+<div class="shopbar"><button type="button" class="btn save" id="copyshop">Copy list</button></div>
 <div id="shoplist"></div>
 <p class="sub">Plus pantry basics: olive oil, salt and pepper.</p>
 </section>
@@ -140,7 +132,7 @@ footer{max-width:1240px;margin:auto;padding:20px 16px;color:var(--mute);font-siz
 <footer>Merry Christmas! Photos from Wikimedia Commons, credited on each picture. All recipes are Jamie Oliver's; ingredients and times are from the linked recipe pages. Allergies or dislikes? Mention them in the group chat.</footer>
 <div class="dock"><div class="in">
 <div class="st"><b id="count">0 of 5 meals picked</b><span id="state">Pick a dish for each vote</span></div>
-<a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a>
+<button class="btn save" id="save" type="button">Save my vote</button>
 </div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -230,7 +222,6 @@ function renderShop(t){
       shopLines(d[0]).map(({x,i})=>HEAD.test(x.trim())?`<li class="hd">${esc(x.toLowerCase())}</li>`:
       `<li><label class="${TICK[d[0]+'-'+i]?'got':''}"><input type="checkbox" data-k="${d[0]}-${i}" ${TICK[d[0]+'-'+i]?'checked':''}> <span>${esc(x)}</span></label></li>`).join('')+`</ul></div>`).join('');
   }).join('');
-  $('washop').href='https://wa.me/?text='+encodeURIComponent(shopText(t));
 }
 function shopText(t){
   return '🛒 Christmas shopping list\n'+leadersOf(t).filter(o=>o.top.length).map(({m,top})=>top.map(d=>`\n*${m.title}: ${d[1]}*\n(${scaleText(d[0])})\n`+
@@ -245,14 +236,15 @@ try{Object.assign(store,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const me={get name(){return store.who},get picks(){return store.by[store.who]??={}}};
 let all=[];           // saved votes: [{id,name,picks}]
 let db=null;
-const CKEY='xmas-counted-v1';
-let counted={};try{counted=JSON.parse(localStorage.getItem(CKEY)||'{}')}catch(e){}
-const saveCounted=()=>{try{localStorage.setItem(CKEY,JSON.stringify(counted))}catch(e){}};
+// Google Sheet web app that stores the votes (see google-sheet-script.gs)
+const API='__API_URL__';
+const LIVE=/^https:\/\/script\.google\.com\//.test(API);
+let remote={},loaded=false;
 
 const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2600)};
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
 const picked=m=>store.who?[].concat(me.picks[m.id]||[]).filter(id=>m.dishes.some(d=>d[0]===id)):[];
-const savedOf=n=>counted[n]?{id:n.toLowerCase(),picks:counted[n].picks}:null;
+const savedOf=n=>remote[n]?{id:n.toLowerCase(),picks:remote[n].picks}:null;
 const isSaved=()=>{const v=savedOf(store.who||'-');return !!v&&JSON.stringify(v.picks||{})===JSON.stringify(me.picks)};
 
 function tally(){
@@ -267,7 +259,7 @@ function tally(){
 function render(){
   const t=tally();
   $('people').innerHTML=PEOPLE.map(n=>`<button type="button" data-p="${n}" aria-pressed="${n===store.who}">${n}${savedOf(n)?'<small>✓ voted</small>':''}</button>`).join('');
-  $('nav').innerHTML=MEALS.map(m=>`<a href="#${m.id}" class="${picked(m).length?'done':''}">${picked(m).length?'✓ ':''}${esc(m.title)}</a>`).join('')+'<a href="#tally">Count votes</a><a href="#shop">Shopping list</a>';
+  $('nav').innerHTML=MEALS.map(m=>`<a href="#${m.id}" class="${picked(m).length?'done':''}">${picked(m).length?'✓ ':''}${esc(m.title)}</a>`).join('')+'<a href="#shop">Shopping list</a>';
   $('meals').innerHTML=MEALS.map(m=>{
     const counts=m.dishes.map(d=>(t[m.id+'/'+d[0]]||[]).length);
     const top=Math.max(...counts),total=counts.reduce((a,b)=>a+b,0);
@@ -286,17 +278,31 @@ function render(){
   const done=MEALS.filter(m=>picked(m).length).length;
   $('count').textContent=`${done} of ${MEALS.length} picked`;
   const nv=PEOPLE.filter(savedOf).length;
-  $('state').textContent=!store.who?'Tap your name at the top first':done<MEALS.length?'Pick a dish for each meal, then send':'All picked: tap Send on WhatsApp';
-  $('tallystate').textContent=nv?`Counted so far: ${PEOPLE.filter(savedOf).join(', ')} (${nv} of 4).`:'No votes counted yet.';
-  $('wa').href='https://wa.me/?text='+encodeURIComponent(waText());
+  $('state').textContent=!LIVE?'Voting is not switched on yet':!loaded?'Loading votes…':!store.who?`Tap your name at the top first · ${nv} of 4 have voted`:isSaved()?`Saved ✓ · ${nv} of 4 have voted`:done?'Not saved yet: tap Save my vote':`Pick a dish for each meal · ${nv} of 4 have voted`;
+  $('save').disabled=!LIVE||!store.who||!done||isSaved();
+  $('save').textContent=isSaved()?'Saved ✓':savedOf(store.who||'-')?'Update my vote':'Save my vote';
   renderShop(t);
 }
 
-function waText(){
-  const lines=MEALS.map(m=>{const p=picked(m).map(id=>m.dishes.find(d=>d[0]===id)[1]);return `${m.title}: ${p.length?p.join(' + '):'—'}`});
-  const code='XMAS-VOTE '+(store.who||'?')+' '+MEALS.filter(m=>picked(m).length).map(m=>m.id+'.'+picked(m)[0]).join(' ');
-  return `🎄 ${store.who||'My'} Christmas menu votes\n`+lines.join('\n')+`\n\n${code}`;
+function summary(){
+  return MEALS.map(m=>{const p=picked(m).map(id=>m.dishes.find(d=>d[0]===id)[1]);return `${m.title}: ${p.join(' + ')||'-'}`}).join('\n');
 }
+async function api(body){
+  const r=await fetch(API,{method:'POST',body:JSON.stringify(body)});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'failed');
+}
+async function load(){
+  if(!LIVE)return;
+  try{
+    const r=await fetch(API+(API.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();
+    remote={};for(const n of PEOPLE)if(j.votes&&j.votes[n])remote[n]=j.votes[n];
+    for(const k in (j.ticks||{}))TICK[k]=!!j.ticks[k];
+    const sv=store.who&&savedOf(store.who);
+    if(sv&&!Object.keys(me.picks).length){store.by[store.who]=JSON.parse(JSON.stringify(sv.picks||{}));persist()}
+    loaded=true;keepScroll(render);
+  }catch(e){if(!loaded){loaded=true;render();toast('Could not load the votes: check your connection')}}
+}
+function keepScroll(f){const y=window.scrollY,rows=[...document.querySelectorAll('.row')].map(r=>r.scrollLeft);f();window.scrollTo(0,y);document.querySelectorAll('.row').forEach((r,i)=>r.scrollLeft=rows[i]||0)}
 
 document.addEventListener('click',e=>{
   const pb=e.target.closest('[data-p]');
@@ -320,11 +326,11 @@ document.addEventListener('change',e=>{
   const c=e.target.closest('input[data-k]');if(!c)return;
   const k=c.dataset.k;TICK[k]=c.checked;c.parentElement.classList.toggle('got',c.checked);
   try{localStorage.setItem('xmas-shop-v1',JSON.stringify(TICK))}catch(x){}
-  $('washop').href='https://wa.me/?text='+encodeURIComponent(shopText(tally()));
+  if(LIVE)api({type:'tick',key:k,done:c.checked}).catch(()=>toast('Could not save the tick'));
 });
 try{Object.assign(TICK,JSON.parse(localStorage.getItem('xmas-shop-v1')||'{}'))}catch(x){}
 $('copyshop').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(shopText(tally()));toast('Shopping list copied')}catch(x){toast('Copy is blocked here: use the WhatsApp button')}
+  try{await navigator.clipboard.writeText(shopText(tally()));toast('Shopping list copied')}catch(x){toast('Copy is blocked in this browser')}
 });
 
 /* snow and lights */
@@ -339,18 +345,19 @@ $('copyshop').addEventListener('click',async()=>{
 
 render();
 
-/* counting pasted WhatsApp votes */
-$('countbtn').addEventListener('click',()=>{
-  const txt=$('paste').value;const re=/XMAS-VOTE\s+(\w+)((?:\s+\w+\.\w+)*)/g;let m,n=0,names=[];
-  while((m=re.exec(txt))){
-    const who=PEOPLE.find(x=>x.toLowerCase()===m[1].toLowerCase());if(!who)continue;
-    const picks={};for(const pr of m[2].trim().split(/\s+/).filter(Boolean)){const [mid,did]=pr.split('.');const ml=MEALS.find(x=>x.id===mid);if(ml&&ml.dishes.some(d=>d[0]===did))picks[mid]=did}
-    counted[who]={picks,at:Date.now()};n++;if(!names.includes(who))names.push(who);
-  }
-  if(!n){toast('No votes found: paste the whole WhatsApp message');return}
-  saveCounted();$('paste').value='';render();toast('Counted: '+names.join(', '));
+/* saving votes */
+$('save').addEventListener('click',async()=>{
+  if(!store.who){toast('Tap your name at the top first');window.scrollTo({top:0,behavior:'smooth'});return}
+  const b=$('save');b.disabled=true;b.textContent='Saving…';
+  try{
+    const picks=JSON.parse(JSON.stringify(me.picks));
+    await api({type:'vote',name:store.who,picks,summary:summary()});
+    remote[store.who]={picks,at:Date.now()};toast('Vote saved, thank you '+store.who+'!');
+  }catch(e){toast('Could not save: check your connection and try again')}
+  keepScroll(render);
 });
-$('clearbtn').addEventListener('click',()=>{if(!Object.keys(counted).length)return;if(!confirm('Remove all counted votes from this phone?'))return;counted={};saveCounted();render();toast('Counted votes cleared')});
+load();setInterval(()=>{if(!document.hidden)load()},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 render();
 }
 </script>
