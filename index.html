@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas menu vote</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pine:light-dark(#0f3b2c,#0b2a20);--bg:light-dark(#f6f3ee,#101a16);--card:light-dark(#fff,#18261f);--ink:light-dark(#16231d,#eef3ef);--mute:light-dark(#5b6a62,#a4b3aa);--red:#d32638;--gold:#f2b632;--line:light-dark(#e3ded6,#2a3a32)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3,button{font-family:Fredoka,Nunito,sans-serif}
+header{background:radial-gradient(120% 90% at 80% 10%,#1f6a4c 0%,#0f3b2c 55%,#0a2a1f 100%);color:#fff;position:relative;overflow:hidden;padding:30px 16px 64px}
+header .in{max-width:1240px;margin:auto;position:relative;z-index:1}
+h1{font:700 clamp(42px,9vw,72px)/1 'Mountains of Christmas',Fredoka,serif;margin:0 0 10px;color:#fff;text-shadow:0 3px 0 #b3192c}
+header .in{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.tree{position:absolute;right:-30px;bottom:14px;width:min(46vw,300px);z-index:0;opacity:.9;pointer-events:none}
+@media(min-width:760px){header{padding-bottom:80px}.tree{right:max(16px,calc(50% - 620px));width:300px;opacity:1}}
+@media(max-width:759px){header .in>*{position:relative}.tree{opacity:.35}}
+.lights{position:absolute;left:0;right:0;bottom:0;height:46px;z-index:2;pointer-events:none}
+.bulb{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+.flake{position:absolute;top:-12px;color:#fff;opacity:.8;pointer-events:none;animation:fall linear infinite;font-size:14px;line-height:1}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(200deg)}}
+section h2{display:flex;align-items:center;gap:10px}
+section h2::before{content:"";width:34px;height:26px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M2 14c5-9 11-10 15-4-1-7 6-10 15-6-6 4-6 9-1 13-7 1-11-1-14-5-1 6-7 9-15 8 5-3 5-7 0-6z' fill='%232f8a4f'/%3E%3Ccircle cx='16' cy='15' r='3.4' fill='%23d32638'/%3E%3Ccircle cx='21' cy='18' r='3' fill='%23d32638'/%3E%3Ccircle cx='13' cy='19' r='2.8' fill='%23b3192c'/%3E%3C/svg%3E") no-repeat center/contain}
+nav{border-bottom:0;box-shadow:0 2px 0 var(--line)}
+.card{position:relative}
+.card.on::after{content:"";position:absolute;top:10px;right:10px;width:36px;height:36px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='4' y='14' width='28' height='18' rx='3' fill='%23d32638'/%3E%3Crect x='2' y='9' width='32' height='7' rx='2' fill='%23e8394b'/%3E%3Crect x='16' y='9' width='4' height='23' fill='%23f2b632'/%3E%3Cpath d='M18 9c-4-7-11-6-9-1 1 2 5 2 9 1zm0 0c4-7 11-6 9-1-1 2-5 2-9 1z' fill='%23f2b632'/%3E%3C/svg%3E") no-repeat center/contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.stripe{height:10px;background:repeating-linear-gradient(-45deg,#d32638 0 12px,#fff 12px 24px)}
+.dock{border-top:4px solid var(--gold)}
+@media(prefers-reduced-motion:reduce){.flake,.bulb{animation:none!important}.flake{display:none}}
+header p{margin:0 0 18px;max-width:34em;color:#d7e8df}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.nm{font-weight:700;margin:0 0 8px!important;color:#fff!important}
+.people{display:flex;flex-wrap:wrap;gap:8px}
+.people button{min-height:46px;padding:0 16px;border-radius:999px;border:2px solid #4d8c72;background:transparent;color:#fff;font:600 16px Fredoka,sans-serif;cursor:pointer}
+.people button[aria-pressed=true]{background:#fff;color:var(--pine);border-color:#fff}
+.people small{font:600 12px Nunito,sans-serif;opacity:.8;margin-left:4px}
+#name{font:16px Nunito,sans-serif;width:min(100%,340px);padding:12px 14px;border-radius:12px;border:2px solid #2f6b55;background:#fff;color:#16231d}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:8px;max-width:1240px;margin:auto;padding:10px 16px}
+nav a{flex:none;text-decoration:none;color:var(--ink);font:600 15px Fredoka,sans-serif;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);min-height:40px;display:flex;align-items:center;gap:6px}
+nav a.done{background:var(--pine);color:#fff;border-color:var(--pine)}
+.scroll{overflow-x:auto;scrollbar-width:none}
+section{max-width:1240px;margin:auto;padding:26px 16px 6px;scroll-margin-top:64px}
+section h2{font-size:clamp(24px,4.5vw,32px);line-height:1.1;margin:0}
+.sub{color:var(--mute);margin:4px 0 14px}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,82%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+@media(min-width:900px){.row{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}}
+.card{scroll-snap-align:start;background:var(--card);border-radius:20px;border:2px solid var(--line);display:flex;flex-direction:column;overflow:hidden;transition:transform .15s,border-color .15s}
+.card.on{border-color:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 25%,transparent)}
+.card svg{display:block;width:100%;height:auto}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:19px;line-height:1.15}
+.card p{margin:0;font-size:14.5px;color:var(--mute)}
+.rec{font-weight:700;color:var(--red);font-size:14.5px;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}.rec:hover{text-decoration:underline}
+.ing{margin:0;padding-left:18px;font-size:14px;line-height:1.45}.ing li::marker{color:var(--red)}
+figure{margin:0;position:relative}figure img{display:block;width:100%;height:auto;aspect-ratio:200/140;object-fit:cover;background:var(--line)}
+figcaption{position:absolute;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 6px;border-top-left-radius:6px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}figcaption a{color:#fff}
+.meta .kid{background:#2f8a4f;color:#fff;font-weight:700}.card p.kidno{color:#b5502a;font-weight:700;font-size:13.5px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.meta span{background:color-mix(in srgb,var(--pine) 10%,transparent);padding:3px 9px;border-radius:999px}
+.lead{background:var(--gold)!important;color:#2b1d00;font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:9px;transition:width .4s}
+.who{font-size:13px;color:var(--mute);min-height:1.2em}
+.vote{margin-top:auto;min-height:46px;border-radius:14px;border:2px solid var(--pine);background:transparent;color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}
+.card.on .vote{background:var(--red);border-color:var(--red);color:#fff}
+#paste{width:100%;min-height:120px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:15px/1.4 Nunito,sans-serif;padding:12px;margin:0 0 10px}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.shopbar{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 14px}
+#shoplist{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.sg{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.sg h3{margin:0;font-size:18px;line-height:1.2}.sg h3 small{display:block;font:700 13px Nunito,sans-serif;color:var(--red);margin-bottom:2px}
+.sg .scale{margin:6px 0 8px;font-size:13.5px;color:var(--mute)}
+.sg ul{list-style:none;margin:0;padding:0}.sg li{border-top:1px solid var(--line)}
+.sg label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;min-height:40px;cursor:pointer;font-size:15px}
+.sg input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--red)}
+.sg label.got{color:var(--mute);text-decoration:line-through}
+.sg li.hd{border:0;font:700 12px Nunito,sans-serif;color:var(--mute);padding:10px 0 2px;letter-spacing:.02em}
+.sg.none{color:var(--mute)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--pine);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.dock .in{max-width:1240px;margin:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dock .st{flex:1 1 160px;font-size:14px;line-height:1.3}
+.dock b{font:700 18px Fredoka,sans-serif;display:block}
+.btn{min-height:46px;padding:0 18px;border-radius:14px;border:0;font:600 16px Fredoka,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.save{background:var(--gold);color:#2b1d00}
+.wa{background:#25d366;color:#05371b}
+[hidden]{display:none!important}
+@media(max-width:600px){.dock .st{flex-basis:100%}.dock .btn{flex:1;justify-content:center;padding:0 10px}}
+.btn[disabled]{opacity:.5;cursor:default}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:10;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
+footer{max-width:1240px;margin:auto;padding:20px 16px;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<svg class="tree" viewBox="0 0 300 330" aria-hidden="true">
+<path d="M150 18 60 140h40l-62 86h46L22 300h256l-62-74h46l-62-86h40z" fill="#2f8a4f"/>
+<path d="M150 18 100 140h50zm0 122-58 86h58zm0 86-70 74h70z" fill="#277a45"/>
+<path d="M88 118q62 28 124 4M66 206q84 34 168 0M44 286q106 30 212-2" stroke="#f2b632" stroke-width="4" fill="none" stroke-dasharray="2 8" stroke-linecap="round"/>
+<g><circle cx="120" cy="128" r="9" fill="#d32638"/><circle cx="182" cy="118" r="8" fill="#3b82f6"/><circle cx="150" cy="96" r="7" fill="#f2b632"/><circle cx="96" cy="210" r="10" fill="#f2b632"/><circle cx="150" cy="222" r="9" fill="#d32638"/><circle cx="206" cy="204" r="10" fill="#e879f9"/><circle cx="80" cy="282" r="10" fill="#d32638"/><circle cx="132" cy="292" r="9" fill="#3b82f6"/><circle cx="186" cy="290" r="10" fill="#f2b632"/><circle cx="232" cy="280" r="9" fill="#d32638"/></g>
+<rect x="136" y="300" width="28" height="26" fill="#6b3f22"/>
+<path d="m150 0 7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#f2b632"/>
+<g><rect x="40" y="300" width="44" height="30" rx="3" fill="#d32638"/><rect x="58" y="300" width="8" height="30" fill="#f2b632"/><rect x="214" y="296" width="52" height="34" rx="3" fill="#3b82f6"/><rect x="236" y="296" width="8" height="34" fill="#fff"/></g>
+</svg>
+<div class="in">
+<h1>Christmas menu vote</h1>
+<p>Cooking for 4 adults and 4 kids (ages 4 to 9) over three days. The four adults vote. Every dish is kid-friendly: no alcohol, chilli or coffee. Tap your name, pick one dish for each meal, then tap <b>Send on WhatsApp</b> and send it to our group. Please vote by the evening of 22 Dec so we can shop on the 23rd.</p>
+<p class="nm" id="nmq">Who's voting? Tap your name</p>
+<div class="people" id="people" role="group" aria-labelledby="nmq"></div>
+</div>
+<svg class="lights" id="lights" aria-hidden="true" preserveAspectRatio="none"></svg>
+</header>
+<div class="stripe" aria-hidden="true"></div>
+<nav><div class="scroll" id="nav"></div></nav>
+<main id="meals"></main>
+<section id="tally">
+<h2>Count the votes</h2>
+<p class="sub">For Kostadin: when the votes arrive on WhatsApp, copy the messages from the chat (several at once is fine), paste them here and tap <b>Count votes</b>. The vote counts, the "Leading" badges and the shopping list then show everyone's picks. Pasting a newer vote from the same person replaces their old one.</p>
+<textarea id="paste" rows="5" placeholder="Paste the WhatsApp vote messages here"></textarea>
+<div class="shopbar"><button type="button" class="btn save" id="countbtn">Count votes</button><button type="button" class="btn ghost" id="clearbtn">Clear counted votes</button></div>
+<p id="tallystate" class="sub"></p>
+</section>
+<section id="shop">
+<h2>Shopping list</h2>
+<p class="sub">Made from the dish leading each vote, and it updates as people vote. We're 4 adults and 4 kids, about 6 adult portions, so each recipe says how much to make. Tick things off as you shop, or send the list to the group.</p>
+<div class="shopbar"><button type="button" class="btn save" id="copyshop">Copy list</button><a class="btn wa" id="washop" href="https://wa.me/" target="_blank" rel="noopener">Send list on WhatsApp</a></div>
+<div id="shoplist"></div>
+<p class="sub">Plus pantry basics: olive oil, salt and pepper.</p>
+</section>
+<div class="stripe" aria-hidden="true"></div>
+<footer>Merry Christmas! Photos from Wikimedia Commons, credited on each picture. All recipes are Jamie Oliver's; ingredients and times are from the linked recipe pages. Allergies or dislikes? Mention them in the group chat.</footer>
+<div class="dock"><div class="in">
+<div class="st"><b id="count">0 of 5 meals picked</b><span id="state">Pick a dish for each vote</span></div>
+<a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a>
+</div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const MEALS=[
+{id:'s24',title:'24 Dec dinner: soup',sub:'Christmas Eve starts with a warm bowl of soup.',max:1,dishes:[
+['tomsoup','Tomato soup & cheese dunkers','Smooth tomato soup with basil and a splash of milk, with cheesy toast dunkers.','35 min','Easy','soup',['#d2412f','#f3dfa6','#5f9a45'],'https://www.jamieoliver.com/recipes/tomato/tasty-tomato-soup/','Jamie Oliver'],
+['leek','Leek & potato soup','Simple, smooth soup of leeks, potatoes, celery and onion.','35 min','Easy','soup',['#e8dca0','#c99a5b','#7fb069'],'https://www.jamieoliver.com/recipes/vegetables/leek-and-potato-soup/','Jamie Oliver'],
+['pumpkin','Pumpkin soup & croutons','Pumpkin with apple and sage, topped with crunchy Cheddar croutons.','50 min','Easy','soup',['#ef8a2c','#b07a44','#5f9a45'],'https://www.jamieoliver.com/recipes/soup/easy-pumpkin-soup-crunchy-croutons','Jamie Oliver']]},
+{id:'m24',title:'24 Dec dinner: main',sub:'Then one main dish for Christmas Eve.',max:1,dishes:[
+['lasagne','Classic family lasagne','Beef and pork ragu with bacon, and a leek and Cheddar white sauce. Makes a big tray.','4 h','Medium','layers',['#c94a2c','#f3dfa6','#e6b04a'],'https://www.jamieoliver.com/recipes/pasta/jamie-s-classic-family-lasagne/','Jamie Oliver'],
+['fishpie','Jools\' fish pie','Creamy fish pie with salmon, smoked haddock and spinach under cheesy mash.','1 h 30','Medium','pan',['#f3dfa6','#e98b5a','#5f9a45'],'https://www.jamieoliver.com/recipes/fish/jools-fish-pie/','Jamie Oliver'],
+['meatballs','Sausage meatballs & spaghetti','Quick sausage meatballs in tomato and basil sauce with spaghetti and peas.','30 min','Easy','pan',['#c94a2c','#f3dfa6','#5f9a45'],'https://www.jamieoliver.com/recipes/pasta/quick-sausage-meatballs-with-a-tomato-and-basil-sauce-spaghetti-and-sweet-raw-peas/','Jamie Oliver']]},
+{id:'l25',title:'25 Dec lunch',sub:'Relaxed Christmas Day lunch, easy while presents are opened.',max:1,dishes:[
+['salmon','Smoked salmon & scrambled eggs','Soft scrambled eggs and smoked salmon on toasted sourdough with lemon.','10 min','Easy','eggs',['#f08a5d','#fbe7a1','#6aa84f'],'https://www.jamieoliver.com/recipes/eggs/smoked-salmon-and-scrambled-eggs/','Jamie Oliver'],
+['quiche','Quiche lorraine','Homemade golden pastry filled with bacon, ham and Gruyere, with a crunchy carrot and parsley salad.','1 h 25','Medium','pan',['#f2c14e','#e0aa4a','#5f9a45'],'https://www.jamieoliver.com/recipes/eggs/quiche-lorraine-with-carrot-parsley-salad/','Jamie Oliver'],
+['cottage','Cottage pie','Rosemary beef mince and veg under a golden, cheesy mash topping, a cosy winter classic.','1 h 10','Easy','pan',['#e0aa4a','#8a4b2a','#5f9a45'],'https://www.jamieoliver.com/recipes/easy-cottage-pie/','Jamie Oliver']]},
+{id:'d25',title:'25 Dec dinner',sub:'The big Christmas dinner: the main event of the stay.',max:1,dishes:[
+['turkey','Jamie\'s Christmas turkey','Roast turkey with clementine and rosemary, plus pork, sage and nutmeg stuffing.','3 h 30','Hard','roast',['#b8692c','#e98b2a','#c0263a'],'https://www.jamieoliver.com/recipes/turkey/jamie-s-christmas-turkey/','Jamie Oliver'],
+['pork','6-hour pork shoulder','Slow-roasted pork shoulder with crackling, on onions, carrots, celery and garlic.','6 h 15','Easy','roast',['#c27a3a','#f2c14e','#5f9a45'],'https://www.jamieoliver.com/recipes/pork/6-hour-slow-roasted-pork-shoulder','Jamie Oliver'],
+['ham','Roasted marmalade ham','Gammon simmered with veg and herbs, then roasted with a sticky orange marmalade glaze.','2 h 45','Medium','roast',['#d9774a','#f2c14e','#5f9a45'],'https://www.jamieoliver.com/recipes/pork/roasted-marmalade-ham/','Jamie Oliver']]},
+{id:'l26',title:'26 Dec lunch',sub:'Boxing Day lunch: a good way to use up the Christmas leftovers.',max:1,dishes:[
+['turkeypie','Leftover turkey pie','Turkey, leeks, bacon and chestnuts in a creamy sauce under a puff pastry lid.','2 h','Medium','pan',['#e0aa4a','#f3dfa6','#5f9a45'],'https://www.jamieoliver.com/recipes/turkey/turkey-pie/','Jamie Oliver'],
+['croque','Turkey croque-monsieur','Toasted sandwiches with leftover turkey, cranberry, Stilton and a Gruyere sauce.','20 min','Easy','sandwich',['#e8c27a','#c0263a','#f6d36b'],'https://www.jamieoliver.com/recipes/turkey/festive-turkey-croque-monsieur/','Jamie Oliver'],
+['bubble','Bubble & squeak','Crispy fried leftover roast potatoes and veg with herbs, a Boxing Day classic.','30 min','Easy','pan',['#e8c27a','#5f9a45','#f3dfa6'],'https://www.jamieoliver.com/recipes/vegetables/bubble-squeak/','Jamie Oliver']]},
+{id:'d26',title:'26 Dec dinner: BBQ night',sub:'Fire up the grill! Pick the BBQ menu; mulled wine for the adults, hot apple punch for the kids.',max:1,dishes:[
+['ribs','Buddy\'s BBQ ribs','Sticky pork ribs in an apple, honey and ketchup marinade (Jamie\'s kids\' version).','1 h 45','Easy','grill',['#7a2e1c','#f2c14e','#9b3a1e'],'https://www.jamieoliver.com/recipes/pork/buddy-s-barbecue-ribs/','Jamie Oliver'],
+['burgers','Cracking burgers','Homemade beef burgers with lettuce, tomato, gherkins and Cheddar in buns.','40 min','Easy','burger',['#e0a24a','#6b3a22','#f2c43a'],'https://www.jamieoliver.com/recipes/beef/a-cracking-burger/','Jamie Oliver'],
+['lamb','Grilled lamb chops & fattoush','Juicy chargrilled lamb chops with a crunchy pitta, tomato, cucumber and mint salad.','35 min','Easy','skewer',['#e39a4a','#d9412f','#5f9a45'],'https://www.jamieoliver.com/recipes/lamb/grilled-lamb-chops-with-fattoush/','Jamie Oliver']]},
+{id:'des',title:'Desserts: raw cakes',sub:'Three no-bake raw cakes that set in the fridge or freezer, so make them a day ahead. Pick your favourite. Contains nuts.',max:1,dishes:[
+['rawchoc','Raw chocolate cake','Fudgy no-bake chocolate cake of pecans, dates and figs on a hazelnut base, with glossy cacao icing.','25 min + 3 h chill','Medium','cake',['#5a3420','#8a4b2a','#f2b632'],'https://www.jamieoliver.com/recipes/chocolate/raw-chocolate-cake','Jamie Oliver'],
+['coconut','Raw coconut cheesecake','Creamy lemon and vanilla cashew cheesecake on a date and nut base, with fresh strawberry sauce.','35 min + 2 h freeze','Medium','cake',['#fff4d6','#e0aa4a','#d32638'],'https://www.jamieoliver.com/recipes/fruit/dairy-free-coconut-cheesecake','Jamie Oliver'],
+['swirl','Cacao & peanut swirl cake','Raw almond and date base topped with swirls of peanut butter and chocolate cashew cream.','35 min + 3 h freeze','Medium','cake',['#5a3420','#e0aa4a','#fff4d6'],'https://www.jamieoliver.com/recipes/cake/cacao-and-peanut-swirl-cake','Jamie Oliver']]}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* ---------- drawn dish pictures ---------- */
+const plate=(bg)=>`<rect width="200" height="140" fill="${bg}"/><ellipse cx="100" cy="82" rx="78" ry="44" fill="#000" opacity=".12"/><ellipse cx="100" cy="76" rx="78" ry="44" fill="#fff"/><ellipse cx="100" cy="76" rx="60" ry="32" fill="#f1ede6"/>`;
+const sprig=(x,y)=>`<g fill="#3f7f3a"><ellipse cx="${x}" cy="${y}" rx="7" ry="3" transform="rotate(-30 ${x} ${y})"/><ellipse cx="${x+8}" cy="${y-2}" rx="7" ry="3" transform="rotate(25 ${x+8} ${y-2})"/></g>`;
+const ART={
+roast:([a,b,c])=>plate('#f3dcc4')+`<ellipse cx="96" cy="70" rx="40" ry="24" fill="${a}"/><ellipse cx="88" cy="62" rx="22" ry="9" fill="#fff" opacity=".25"/><path d="M70 74q26 10 52 0" stroke="#000" stroke-opacity=".15" stroke-width="3" fill="none"/>`+[0,1,2].map(i=>`<rect x="${128+i*7}" y="${74+i*3}" width="22" height="6" rx="3" fill="${b}" transform="rotate(${-20+i*12} ${139+i*7} ${77+i*3})"/>`).join('')+[0,1,2].map(i=>`<circle cx="${62+i*9}" cy="${92-i%2*4}" r="5" fill="${c}"/>`).join('')+sprig(118,52),
+soup:([a,b,c])=>`<rect width="200" height="140" fill="#dfe8d6"/><ellipse cx="96" cy="92" rx="66" ry="30" fill="#000" opacity=".1"/><path d="M34 70h124q-6 50-62 50t-62-50z" fill="#fff"/><ellipse cx="96" cy="70" rx="62" ry="16" fill="#fff"/><ellipse cx="96" cy="71" rx="54" ry="12" fill="${a}"/>${sprig(88,68)}<circle cx="110" cy="72" r="2" fill="${c}"/><circle cx="76" cy="70" r="2" fill="${c}"/><rect x="138" y="36" width="44" height="34" rx="12" fill="${b}" transform="rotate(18 160 53)"/><rect x="144" y="42" width="32" height="22" rx="8" fill="#f4e1b8" transform="rotate(18 160 53)"/>`,
+pie:([a,b,c])=>plate('#f6e2b8')+`<path d="M60 84 L100 40 L140 84 Z" fill="${a}"/><path d="M60 84 L140 84 L136 94 L64 94 Z" fill="${c}"/>`+[0,1,2].map(i=>`<path d="M${70+i*4} ${76-i*10} L${130-i*4} ${76-i*10}" stroke="${b}" stroke-width="4" stroke-linecap="round"/>`).join('')+`<circle cx="94" cy="58" r="3" fill="${c}"/><circle cx="108" cy="66" r="3" fill="${c}"/>${sprig(140,62)}`,
+board:([a,b,c])=>`<rect width="200" height="140" fill="#e9e0cf"/><rect x="22" y="40" width="156" height="78" rx="14" fill="#000" opacity=".1"/><rect x="22" y="34" width="156" height="78" rx="14" fill="#b07a44"/><rect x="170" y="62" width="22" height="14" rx="7" fill="#b07a44"/><circle cx="72" cy="72" r="26" fill="${a}"/><circle cx="72" cy="72" r="20" fill="#fff8e6"/><path d="M60 66q12 10 24 0" stroke="${a}" stroke-width="3" fill="none"/>`+[0,1,2,3].map(i=>`<ellipse cx="${118+i*4}" cy="${52+i*12}" rx="16" ry="6" fill="${b}"/>`).join('')+[0,1,2,3,4].map(i=>`<circle cx="${148+i%2*8}" cy="${54+i*9}" r="5" fill="${c}"/>`).join(''),
+log:([a,b,c])=>plate('#e3e8d8')+`<rect x="42" y="56" width="116" height="38" rx="19" fill="${a}"/>`+[0,1,2,3].map(i=>`<path d="M${64+i*24} 58q-6 17 0 34" stroke="#000" stroke-opacity=".2" stroke-width="2.5" fill="none"/>`).join('')+`<ellipse cx="146" cy="75" rx="12" ry="17" fill="${b}"/><ellipse cx="146" cy="75" rx="6" ry="10" fill="${a}"/>${sprig(80,52)}<circle cx="94" cy="52" r="4" fill="${c}"/><circle cx="100" cy="50" r="4" fill="${c}"/>`,
+eggs:([a,b,c])=>plate('#fde8d6')+`<path d="M52 62q12-14 26 0q14 14 0 26q-16 10-28-4q-8-12 2-22z" fill="#fff"/><circle cx="64" cy="74" r="9" fill="#f6c23e"/><path d="M98 52h40q12 0 12 10v4q0 10-12 10h-40z" fill="${a}"/><path d="M104 58h36M104 66h40" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><circle cx="110" cy="92" r="8" fill="${b}"/><circle cx="128" cy="94" r="8" fill="${b}"/>${sprig(80,98)}<circle cx="146" cy="88" r="4" fill="${c}"/>`,
+sandwich:([a,b,c])=>`<rect width="200" height="140" fill="#f2e3c9"/><ellipse cx="100" cy="100" rx="80" ry="22" fill="#000" opacity=".1"/>`+[0,1].map(i=>{const x=48+i*58;return`<path d="M${x} 104 L${x+30} 36 L${x+60} 104 Z" fill="${a}"/><path d="M${x+6} 98 L${x+30} 46 L${x+54} 98 Z" fill="#fff5dc"/><path d="M${x+10} 90 L${x+50} 90" stroke="${b}" stroke-width="6"/><path d="M${x+14} 80 L${x+46} 80" stroke="${c}" stroke-width="6"/><path d="M${x+18} 70 L${x+42} 70" stroke="#e9d7b8" stroke-width="6"/>`}).join(''),
+salad:([a,b,c])=>`<rect width="200" height="140" fill="#e4eedb"/><ellipse cx="100" cy="94" rx="72" ry="30" fill="#000" opacity=".1"/><path d="M30 70h140q-8 50-70 50t-70-50z" fill="#fff"/><ellipse cx="100" cy="70" rx="70" ry="20" fill="#fff"/>`+Array.from({length:14},(_,i)=>`<circle cx="${50+(i*37)%100}" cy="${60+(i*13)%22}" r="${7+(i%3)}" fill="${[a,b,a,b][i%4]}"/>`).join('')+`<rect x="80" y="50" width="40" height="14" rx="4" fill="${c}" opacity=".95"/>`,
+pan:([a,b,c])=>`<rect width="200" height="140" fill="#f1dfc6"/><rect x="150" y="66" width="46" height="10" rx="5" fill="#2b2b2b"/><circle cx="92" cy="74" r="58" fill="#2b2b2b"/><circle cx="92" cy="74" r="50" fill="${a}"/>`+Array.from({length:6},(_,i)=>{const t=i*1.05;return`<ellipse cx="${92+Math.cos(t)*28}" cy="${74+Math.sin(t)*28}" rx="10" ry="${c==='#2e2e3a'&&i%2?6:9}" fill="${i%2&&c==='#2e2e3a'?c:b}"/>${c!=='#2e2e3a'?`<circle cx="${92+Math.cos(t)*28}" cy="${74+Math.sin(t)*28}" r="5" fill="${c}"/>`:''}`}).join('')+sprig(88,72),
+fondue:([a,b,c])=>`<rect width="200" height="140" fill="#2a3b33"/><ellipse cx="100" cy="122" rx="56" ry="8" fill="#000" opacity=".3"/><path d="M50 64h100q0 56-50 56t-50-56z" fill="${b}"/><ellipse cx="100" cy="64" rx="50" ry="12" fill="${a}"/><path d="M66 20 L92 62M134 20 L110 62M100 14 L100 60" stroke="#c9ced2" stroke-width="3"/><rect x="58" y="10" width="16" height="16" rx="3" fill="${c}"/><rect x="128" y="10" width="16" height="16" rx="3" fill="${c}"/><circle cx="100" cy="10" r="8" fill="#e9d3a0"/><path d="M80 66q4 10 0 16M118 66q-3 8 2 14" stroke="${a}" stroke-width="5" stroke-linecap="round" fill="none"/>`,
+layers:([a,b,c])=>plate('#f0e2cf')+`<path d="M58 54h84l6 6v34H52V60z" fill="${c}"/>`+[0,1,2,3].map(i=>`<rect x="52" y="${60+i*9}" width="96" height="5" fill="${i%2?a:b}"/>`).join('')+`<path d="M52 60l6-6h84l6 6z" fill="${b}"/><path d="M60 56q10-6 20 0t20 0 20 0 20 0" stroke="${a}" stroke-width="3" fill="none"/>${sprig(70,48)}`,
+rolls:([a,b,c])=>`<rect width="200" height="140" fill="#ead7c3"/><ellipse cx="100" cy="98" rx="80" ry="28" fill="#000" opacity=".12"/><ellipse cx="100" cy="88" rx="80" ry="38" fill="#6a3b2a"/><ellipse cx="100" cy="82" rx="70" ry="30" fill="${c}"/>`+[[70,76],[104,72],[136,80],[86,94],[120,96]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="18" ry="11" fill="${a}"/><path d="M${x-12} ${y}q12-8 24 0" stroke="${b}" stroke-width="2.5" fill="none"/>`).join('')+sprig(148,64),
+apples:([a,b,c])=>plate('#f5e5cc')+`<ellipse cx="100" cy="84" rx="54" ry="16" fill="${b}"/>`+[[76,66],[122,66]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="20" fill="${a}"/><ellipse cx="${x-7}" cy="${y-8}" rx="6" ry="4" fill="#fff" opacity=".35"/><rect x="${x-1.5}" y="${y-28}" width="3" height="10" fill="${c}"/><ellipse cx="${x+7}" cy="${y-24}" rx="7" ry="3" fill="#3f7f3a"/>`).join(''),
+grill:([a,b,c])=>`<rect width="200" height="140" fill="#2b2420"/><circle cx="40" cy="22" r="2" fill="#f2b632"/><circle cx="170" cy="18" r="1.5" fill="#f2b632"/><ellipse cx="100" cy="84" rx="84" ry="40" fill="#141110"/><ellipse cx="100" cy="80" rx="80" ry="36" fill="#3a2f2a"/><ellipse cx="100" cy="80" rx="72" ry="30" fill="#e2521f" opacity=".55"/>`+Array.from({length:9},(_,i)=>`<path d="M${36+i*16} ${56+Math.abs(4-i)*2}V${104-Math.abs(4-i)*2}" stroke="#9aa0a6" stroke-width="2.5"/>`).join('')+`<rect x="44" y="62" width="44" height="14" rx="7" fill="${a}"/><rect x="50" y="82" width="40" height="13" rx="6.5" fill="${b}"/><ellipse cx="124" cy="70" rx="24" ry="12" fill="${c}"/><ellipse cx="128" cy="92" rx="20" ry="9" fill="${a}"/>`+[0,1,2].map(i=>`<path d="M${108+i*10} 64l8 12" stroke="#1a0f0a" stroke-width="2" opacity=".6"/>`).join('')+`<path d="M60 40q6-10 0-18M100 36q6-10 0-18M140 40q6-10 0-18" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none"/>`,
+burger:([a,b,c])=>`<rect width="200" height="140" fill="#f4d9a8"/><ellipse cx="88" cy="118" rx="60" ry="10" fill="#000" opacity=".12"/><path d="M40 70q48-52 96 0z" fill="${a}"/>`+[0,1,2,3,4].map(i=>`<ellipse cx="${62+i*12}" cy="${52+i%2*4}" rx="2.5" ry="1.5" fill="#fff6dc"/>`).join('')+`<path d="M36 72h104l-6 8h-92z" fill="#5f9a45"/><rect x="38" y="78" width="100" height="8" fill="${c}"/><rect x="36" y="86" width="104" height="14" rx="7" fill="${b}"/><path d="M40 100h96q0 14-14 14h-68q-14 0-14-14z" fill="${a}"/><rect x="144" y="60" width="48" height="16" rx="8" fill="#e8c07a"/><rect x="146" y="63" width="44" height="10" rx="5" fill="#b4472a"/><path d="M150 68q6-3 12 0t12 0 12 0" stroke="#f2c43a" stroke-width="2" fill="none"/>`,
+skewer:([a,b,c])=>plate('#e9e2d0')+[0,1].map(i=>{const y=62+i*22;return`<path d="M36 ${y}H164" stroke="#8a6a44" stroke-width="3"/>`+[0,1,2,3,4].map(j=>`<rect x="${48+j*22}" y="${y-8}" width="16" height="16" rx="5" fill="${[a,b,a,c,a][j]}"/>`).join('')}).join('')+`<ellipse cx="160" cy="100" rx="14" ry="8" fill="#fff"/><ellipse cx="160" cy="99" rx="10" ry="5" fill="#eef3e6"/>${sprig(156,96)}`,
+cake:([a,b,c])=>plate('#efe4d4')+`<path d="M56 60h88v30q-44 10-88 0z" fill="${a}"/><ellipse cx="100" cy="60" rx="44" ry="11" fill="${b}"/><path d="M58 64q8 14 14 0t14 0 14 0 14 0 14 0 14 0" fill="${b}"/>`+[0,1,2,3].map(i=>`<circle cx="${80+i*13}" cy="${57+i%2*3}" r="3" fill="${c}"/>`).join('')+`<circle cx="154" cy="94" r="10" fill="#d9a441"/><circle cx="154" cy="94" r="5" fill="#f3e9d8"/>`
+};
+const pic=(id,k,c,name)=>{const p=PH[id];return p?`<figure><img src="${p.f}" alt="${esc(name)}" loading="lazy" width="640" height="420"><figcaption>Photo: <a href="${p.d}" target="_blank" rel="noopener">${esc(p.a)}</a>, ${esc(p.l)}</figcaption></figure>`:art(k,c,name)};
+const art=(k,c,name)=>`<svg viewBox="0 0 200 140" role="img" aria-label="${esc(name)}">${ART[k](c)}</svg>`;
+
+/* ---------- state ---------- */
+const ING={"leek": ["Leeks (400g)", "Potatoes (400g)", "Onions (2)", "Celery sticks (2)", "Garlic", "Chicken or veg stock cubes (2)"], "pumpkin": ["Pumpkin or butternut squash (1.2kg)", "Onions (2)", "Eating apples (2)", "Garlic, fresh sage", "Stale bread (200g)", "Cheddar (50g)", "Veg stock cube"], "lasagne": ["Beef mince (1kg) + pork mince (1kg)", "Smoked streaky bacon, rosemary", "Carrots, onions, celery", "Plum tomatoes (4 tins), tomato puree", "Dried lasagne sheets (350g)", "Milk (1L), flour, bay, nutmeg", "Mature Cheddar, leeks"], "salmon": ["Large eggs (6)", "Smoked salmon (4 slices)", "Butter (30g)", "Sourdough or crusty white bread", "Lemon"], "croque": ["Leftover cooked turkey (400g)", "White bread (8 slices)", "Butter, flour, milk (400ml)", "Dijon mustard", "Stilton (100g), Gruyere (100g)", "Cranberry sauce"], "turkey": ["Turkey (5kg)", "Clementine, rosemary", "Onions, celery, carrots", "Pork mince (300g)", "Breadcrumbs, sage, nutmeg"], "pork": ["Pork shoulder, bone-in, skin on (2kg)", "Red onions (2)", "Carrots, celery", "Garlic bulb", "Fresh bay leaves", "Veg stock (600ml)"], "ham": ["Gammon joint, knuckle on (3-4kg)", "Thin-rind marmalade (1 jar)", "Oranges (2)", "Carrots + celery", "Bay leaves, thyme, leek", "Fresh rosemary", "Black peppercorns"], "ribs": ["Pork loin back ribs (2 racks, 1.6kg)", "Apple juice, white wine vinegar", "Tomato ketchup, Dijon mustard", "Soy sauce, runny honey", "Ginger, garlic"], "burgers": ["Minced beef (500g)", "Cream crackers (12), egg", "Parsley, Dijon mustard (opt.)", "Burger buns (6)", "Lettuce, tomatoes, red onion", "Gherkins, Cheddar slices (opt.)"], "fishpie": ["Floury potatoes (1.5kg)", "Mixed fish: white, salmon, smoked haddock", "Baby spinach (200g)", "Milk, butter, plain flour", "Fish stock", "Cheddar, English mustard, lemon", "Eggs (optional), bay, nutmeg"], "meatballs": ["Good pork sausages (8)", "Spaghetti (500g)", "Plum tomatoes (2 tins)", "Fresh peas in pods (300g)", "Parmesan cheese", "Fresh basil, herbs, garlic", "Balsamic vinegar"], "tomsoup": ["Plum tomatoes (2 x 400g tins)", "Carrot, onion, celery stick", "Garlic clove", "Veg or chicken stock cube", "Bread slices + Cheddar (dunkers)", "Milk (200ml)", "Fresh basil"], "turkeypie": ["Leftover cooked turkey (500g)", "Leeks (1.5kg)", "Smoked streaky bacon (4 rashers)", "All-butter puff pastry (250g)", "Stock (1L)", "Creme fraiche, butter, flour, egg", "Chestnuts, fresh thyme"], "bubble": ["Leftover roast potatoes (600g)", "Leftover cooked veg (600g)", "Butter (25g)", "Rosemary, sage or thyme", "Chestnuts (optional)"], "quiche": ["Bacon or lardons (140g)", "Ham (140g)", "Gruyere cheese (140g)", "Creme fraiche + milk (250ml each)", "Eggs (4 large, 2 for yolks)", "Flour + butter (pastry)", "Carrots, parsley, lemon (salad)"], "lamb": ["Lamb chops (4 x 100g)", "Wholemeal pitta breads (2)", "Sweet crunch lettuce, rocket (40g)", "Cucumber, ripe tomatoes (3)", "Fresh mint, lemon", "Sumac"], "cottage": ["Beef mince (500g)", "Frozen mixed casserole veg (1kg)", "Potatoes (1kg)", "Beef stock (500ml)", "Frozen peas (100g)", "Cheddar (50g), butter (40g)", "Rosemary, Worcestershire sauce"], "rawchoc": ["Pecans (300g), hazelnuts (150g)", "Medjool dates, dried figs", "Raw cacao powder", "Cacao butter, coconut oil", "Raw honey, agave nectar", "Vanilla extract"], "coconut": ["Cashews (300g, soak 4 h+)", "Medjool dates (200g)", "Almonds, blanched hazelnuts", "Lemons (4), vanilla pods", "Runny honey, coconut oil", "Desiccated coconut", "Strawberries (400g)"], "swirl": ["Whole almonds (160g)", "Pitted dates (160g)", "Cashews (250g, soak 4-6 h)", "Peanut butter (125g)", "Cacao powder", "Agave syrup, coconut oil", "Vanilla extract"]};
+const FULL={"leek": ["2 sticks of celery", "2 medium onions", "2 cloves of garlic", "400g leeks", "400g potatoes", "olive oil", "2 organic chicken or vegetable stock cubes"], "pumpkin": ["1 pumpkin or butternut squash (1.2kg)", "2 onions", "olive oil", "2 eating apples", "2 cloves of garlic", "½ a bunch of fresh sage (10g)", "200g stale bread", "50g Cheddar cheese", "1 organic vegetable stock cube"], "lasagne": ["2 sprigs of fresh rosemary", "100g higher-welfare smoked streaky bacon", "olive oil", "1kg quality minced beef", "1kg higher-welfare minced pork", "4 carrots", "2 onions", "4 sticks of celery", "2 heaped tablespoons tomato purée", "4 x 400g tins plum tomatoes", "350g dried lasagne sheets", "WHITE SAUCE", "150g mature Cheddar cheese", "2 medium leeks", "2 fresh bay leaves", "4 tablespoons plain flour", "1 litre semi-skimmed milk", "1 whole nutmeg, for grating"], "salmon": ["30g butter, plus a little extra for spreading", "6 large free-range eggs", "2 slices sourdough or crusty white bread, griddled or toasted", "sea salt and freshly ground black pepper", "4 slices of smoked salmon, from sustainable sources, ask your fishmonger", "1 lemon, quartered"], "croque": ["40g unsalted butter", "40g plain flour", "400ml milk", "2 tablespoons Dijon mustard", "100g Stilton", "8 slices of white bread", "cranberry sauce", "100g Gruyère cheese", "400g leftover free-range cooked turkey"], "turkey": ["5kg turkey, preferably free-range or organic", "olive oil", "sea salt and freshly ground black pepper", "1 clementine, halved", "a few sprigs of fresh rosemary", "2 onions, peeled and roughly chopped", "2 sticks of celery, roughly chopped", "2 carrots, roughly chopped", "FOR THE STUFFING", "olive oil", "2 onions, peeled and finely chopped", "sea salt and freshly ground black pepper", "½ teaspoon ground nutmeg", "a few sprigs of fresh sage, leaves picked and roughly chopped", "300g higher-welfare pork mince", "a large handful of breadcrumbs"], "pork": ["2kg higher-welfare pork shoulder, bone-in, skin on", "2 red onions", "2 carrots", "2 sticks of celery", "1 bulb of garlic", "6-8 fresh bay leaves", "600ml organic vegetable stock"], "ham": ["3-4kg middle cut higher-welfare gammon with the knuckle left on", "2 carrots", "2 sticks of celery", "2 fresh bay leaves", "16 black peppercorns", "1 bouquet garni (1 piece of leek, 1 stick of celery, 1 fresh bay leaf, 1 sprig of fresh thyme)", "2 oranges", "1 jar of quality thin-rind marmalade", "1/2 a bunch of fresh rosemary (15g)"], "ribs": ["olive oil", "2 racks of higher-welfare pork loin back ribs (about 1.6kg)", "MARINADE", "1 thumb-sized piece of ginger", "2 cloves of garlic", "150ml unsweetened apple juice", "100ml white wine vinegar", "2 tablespoons tomato ketchup", "1 tablespoon Dijon mustard", "30ml low-salt soy sauce", "100g runny honey"], "burgers": ["12 Jacob's cream crackers", "8 sprigs of fresh flat-leaf parsley", "optional: 2 heaped teaspoons Dijon mustard", "500g quality minced beef", "1 large free-range egg", "olive oil", "1 cos or round lettuce", "3 ripe tomatoes", "1 red onion", "3-4 gherkins", "optional: 6 slices of Cheddar cheese", "6 quality burger buns"], "fishpie": ["1.5kg floury potatoes", "optional: 4 large free-range eggs", "50g unsalted butter", "50g plain flour", "2 fresh bay leaves", "350ml quality fish stock", "350ml semi-skimmed milk, plus an extra splash", "1 heaped teaspoon English mustard", "50g Cheddar cheese", "1/2 a lemon", "optional: a few sprigs fresh flat-leaf parsley", "300g skinless, boneless white fish, such as coley, whiting, haddock, cod", "200g skinless boneless salmon", "200g skinless boneless un-dyed smoked haddock", "200g baby spinach", "extra virgin olive oil", "1 whole nutmeg, for grating"], "meatballs": ["olive oil", "8 good-quality pork sausages", "500g spaghetti", "300g fresh peas, in their pods", "a block of Parmesan cheese, to serve", "a few sprigs of fresh marjoram, thyme or rosemary", "TOMATO SAUCE", "olive oil", "2 cloves of garlic, peeled and finely sliced", "1/2 a bunch of fresh basil (15g)", "2 x 400g tins of good-quality plum tomatoes", "good-quality balsamic vinegar"], "tomsoup": ["1 carrot", "1 onion", "1 clove of garlic", "1 celery stick", "olive oil", "1 organic vegetable or chicken stock cube", "2 x 400g tins of plum tomatoes", "4 slices of bread", "85g Cheddar cheese", "a few sprigs of basil", "200ml milk", "1 tablespoon balsamic vinegar"], "turkeypie": ["4 rashers of higher-welfare smoked streaky bacon", "25g unsalted butter", "olive oil", "1/2 a bunch of fresh thyme (15g)", "1.5kg leeks", "500g leftover cooked turkey meat", "optional: leftover stuffing", "2 heaped tablespoons plain flour", "1 litre organic turkey, chicken or veg stock", "2 tablespoons creme fraiche", "optional: leftover turkey gravy", "1/2 x 500g packet of all-butter puff pastry (cold)", "6 vac-packed chestnuts", "1 large free-range egg"], "bubble": ["olive oil", "25g unsalted butter", "4 sprigs of fresh woody herbs, such as rosemary, sage, thyme", "600g leftover roast potatoes", "600g leftover cooked veg, such as carrots, parsnips, Brussels sprouts", "optional: leftover vac-packed chestnuts"], "quiche": ["1 tablespoon butter", "140g higher-welfare bacon or lardons", "140g higher-welfare ham", "140g Gruyère cheese", "250ml crème fraîche", "2 large free-range eggs", "2 large free-range egg yolks", "250ml milk", "1 pinch of ground nutmeg", "PASTRY", "500g flour", "130g unsalted butter", "2 large free-range egg yolks", "CARROT & PARSLEY SALAD", "6 large carrots", "a few sprigs of fresh flat-leaf parsley", "4 tablespoons extra virgin olive oil", "1 lemon"], "lamb": ["4 x 100g lamb chops", "olive oil", "2 wholemeal pitta breads", "1 sweet crunch lettuce", "40g rocket", "½ a bunch of fresh mint", "½ a cucumber", "3 ripe tomatoes", "1 lemon", "extra virgin olive oil", "½ teaspoon sumac"], "cottage": ["2 sprigs of fresh rosemary", "olive oil", "1kg frozen chopped mixed casserole vegetables, such as carrot, onion, celery, turnip and swede", "500g higher-welfare beef mince", "1 tablespoon Worcestershire sauce", "2 tablespoons plain flour", "500ml organic beef stock", "100g frozen peas", "1kg potatoes", "40g unsalted butter", "50g Cheddar cheese"], "rawchoc": ["300g pecan nuts", "150g medjool dates", "150g dried figs", "3 tablespoons raw honey", "5 tablespoons raw cacao powder", "1½ teaspoons vanilla extract", "BASE", "60g cacao butter", "150g hazelnuts", "3 tablespoons raw cacao powder", "1½ tablespoons raw honey", "ICING", "200g coconut oil", "120g cacao powder", "2 teaspoons raw dark agave nectar", "optional: 2 tablespoons bee pollen"], "coconut": ["300g cashew nuts (soak at least 4 hours)", "dairy-free margarine, for greasing", "2 tablespoons desiccated coconut", "200g medjool dates, pitted", "150g almonds", "100g blanched hazelnuts", "juice of 4 lemons", "250ml runny honey", "165ml coconut oil", "2 vanilla pods", "STRAWBERRY DRIZZLE", "400g fresh strawberries", "1½ tablespoons caster sugar", "juice of ½ lemon"], "swirl": ["160g whole almonds", "160g pitted dates", "a pinch of salt", "½ teaspoon coconut oil, melted", "FILLING", "250g cashews, soaked for 4–6 hours, then drained", "WHITE PART", "125g peanut butter", "2 drops of pure vanilla extract", "4 tablespoons agave syrup", "250ml water", "5 tablespoons coconut oil, melted", "DARK PART", "a large pinch of salt", "3 tablespoons agave syrup", "250ml water", "5 tablespoons cacao powder", "4 tablespoons coconut oil, melted"]};
+const SERVES={"leek": 6, "pumpkin": 6, "lasagne": 12, "salmon": 2, "croque": 4, "turkey": 10, "pork": 4, "ham": 10, "ribs": 6, "burgers": 6, "fishpie": 8, "meatballs": 4, "tomsoup": 4, "turkeypie": 8, "bubble": 4, "quiche": 10, "lamb": 4, "cottage": 4, "rawchoc": 16, "coconut": 12, "swirl": 12};
+const PORTIONS=6;
+const HEAD=/^[A-Z][A-Z ()0-9]+$/;
+const SKIPL=/^(sea salt and freshly ground black pepper|olive oil|extra virgin olive oil|Greek extra virgin olive oil|2 teaspoons fine sea salt|650ml tepid water)$/i;
+const TICK={};
+const half=f=>String(f).replace(/\.5$/,'½').replace(/^0½$/,'½');
+function leadersOf(t){
+  return MEALS.map(m=>{const c=m.dishes.map(d=>(t[m.id+'/'+d[0]]||[]).length),mx=Math.max(...c);
+    return {m,mx,top:mx?m.dishes.filter((d,i)=>c[i]===mx):[]}});
+}
+function scaleText(id){const n=SERVES[id];if(!n)return 'Serving size not stated on the recipe.';
+  if(n>=PORTIONS)return `Recipe serves ${n}: make it as written${n>PORTIONS+2?' (leftovers for later)':''}.`;
+  const f=Math.ceil(PORTIONS/n*2)/2;return `Recipe serves ${n}: make ${half(f)}× the amounts below.`}
+function shopLines(id){return (FULL[id]||[]).map((x,i)=>({x,i})).filter(o=>!SKIPL.test(o.x.trim()))}
+function renderShop(t){
+  const L=leadersOf(t);
+  $('shoplist').innerHTML=L.map(({m,mx,top})=>{
+    if(!top.length)return `<div class="sg none"><h3><small>${esc(m.title)}</small>No votes yet</h3></div>`;
+    return top.map(d=>`<div class="sg"><h3><small>${esc(m.title)}${top.length>1?' · tied':''} · ${mx} vote${mx>1?'s':''}</small>${esc(d[1])}</h3><p class="scale">${esc(scaleText(d[0]))}</p><ul>`+
+      shopLines(d[0]).map(({x,i})=>HEAD.test(x.trim())?`<li class="hd">${esc(x.toLowerCase())}</li>`:
+      `<li><label class="${TICK[d[0]+'-'+i]?'got':''}"><input type="checkbox" data-k="${d[0]}-${i}" ${TICK[d[0]+'-'+i]?'checked':''}> <span>${esc(x)}</span></label></li>`).join('')+`</ul></div>`).join('');
+  }).join('');
+  $('washop').href='https://wa.me/?text='+encodeURIComponent(shopText(t));
+}
+function shopText(t){
+  return '🛒 Christmas shopping list\n'+leadersOf(t).filter(o=>o.top.length).map(({m,top})=>top.map(d=>`\n*${m.title}: ${d[1]}*\n(${scaleText(d[0])})\n`+
+    shopLines(d[0]).filter(({x,i})=>!HEAD.test(x.trim())&&!TICK[d[0]+'-'+i]).map(({x})=>'- '+x).join('\n')).join('\n')).join('\n');
+}
+const KID={"leek": 1, "pumpkin": 1, "lasagne": 1, "salmon": 1, "turkey": 1, "pork": 1, "ham": 1, "croque": 1, "ribs": 1, "burgers": 1, "fishpie": 1, "meatballs": 1, "tomsoup": 1, "turkeypie": 1, "bubble": 1, "quiche": 1, "lamb": 1, "cottage": 1, "rawchoc": 1, "coconut": 1, "swirl": 1};
+const PH={"pumpkin": {"f": "img/pumpkin.jpg", "a": "Kolforn (Kolforn)", "l": "CC BY-SA 4.0", "d": "https://commons.wikimedia.org/wiki/File:-2021-11-01_Bowl_of_homemade_pumpkin_soup,_Trimingham,_Norfolk.JPG"}, "turkey": {"f": "img/turkey.jpg", "a": "Mark Miller", "l": "CC BY-SA 4.0", "d": "https://commons.wikimedia.org/wiki/File:2021_roast_turkey.jpg"}, "burgers": {"f": "img/burgers.jpg", "a": "Amebrahtu1997", "l": "CC0", "d": "https://commons.wikimedia.org/wiki/File:A_Homemade_Cheeseburger.jpg"}, "pork": {"f": "img/pork.jpg", "a": "Acabashi", "l": "CC BY-SA 4.0", "d": "https://commons.wikimedia.org/wiki/File:A_roast_pork_Sunday_Lunch_dinner_Newgate_Street_Hatfield_Hertfordshire_England.jpg"}, "salmon": {"f": "img/salmon.jpg", "a": "Andy Li", "l": "CC0", "d": "https://commons.wikimedia.org/wiki/File:Hot_smoked_Salmon_scrambled_eggs_%26_dill_on_sourdough_-_Malt_Cafe_2026-03-23.jpg"}, "lasagne": {"f": "img/lasagne.jpg", "a": "Schellenberg", "l": "CC BY-SA 4.0", "d": "https://commons.wikimedia.org/wiki/File:Lasagna_al_forno.jpg"}, "leek": {"f": "img/leek.jpg", "a": "Vegan Feast Catering", "l": "CC BY 2.0", "d": "https://commons.wikimedia.org/wiki/File:Potato_Leek_Soup_(4258747258).jpg"}, "ham": {"f": "img/ham.jpg", "a": "Tim Dawson from Kaukapakapa, Auckland, N", "l": "CC BY-SA 2.0", "d": "https://commons.wikimedia.org/wiki/File:Glazed_Christmas_ham_with_orange_slices_1.jpg"}, "ribs": {"f": "img/ribs.jpg", "a": "Willis Lam", "l": "CC BY-SA 2.0", "d": "https://commons.wikimedia.org/wiki/File:Dickey%27s_Barbecue_Pit_BBQ_Ribs_(26992922031).jpg"}, "croque": {"f": "img/croque.jpg", "a": "Michael Brewer", "l": "CC BY-SA 2.5", "d": "https://commons.wikimedia.org/wiki/File:Croque_monsieur.jpg"}, "fishpie": {"f": "img/fishpie.jpg", "a": "Daderot", "l": "CC0", "d": "https://commons.wikimedia.org/wiki/File:Fish_pie_and_greens_-_Auckland,_New_Zealand.jpg"}, "meatballs": {"f": "img/meatballs.jpg", "a": "jeffreyw", "l": "CC BY 2.0", "d": "https://commons.wikimedia.org/wiki/File:Spaghetti_and_meatballs_1.jpg"}, "bubble": {"f": "img/bubble.jpg", "a": "Kolforn (Kolforn)", "l": "CC BY-SA 4.0", "d": "https://commons.wikimedia.org/wiki/File:-2021-12-03_Pan_fried_Bubble_and_squeak,_Trimingham,_Norfolk_(4).JPG"}, "turkeypie": {"f": "img/turkeypie.jpg", "a": "avlxyz at https://www.flickr.com/photos/", "l": "CC BY-SA 2.0", "d": "https://commons.wikimedia.org/wiki/File:ChickenpotpiesopenFeb09.jpg"}, "tomsoup": {"f": "img/tomsoup.jpg", "a": "Wikimedia Commons contributor", "l": "CC BY-SA 2.0", "d": "https://commons.wikimedia.org/wiki/File:Tomato_soup.jpg"}, "quiche": {"f": "img/quiche.jpg", "a": "Arnaud 25", "l": "CC0", "d": "https://commons.wikimedia.org/wiki/File:Quiche_lorraine_04.jpg"}, "lamb": {"f": "img/lamb.jpg", "a": "domdomegg", "l": "CC BY 4.0", "d": "https://commons.wikimedia.org/wiki/File:Lamb_chops_on_the_barbecue_07.jpg"}, "cottage": {"f": "img/cottage.jpg", "a": "CNEcija12345", "l": "CC BY-SA 4.0", "d": "https://commons.wikimedia.org/wiki/File:Cottage_pie_pot.jpg"}, "rawchoc": {"f": "img/rawchoc.jpg", "a": "Acabashi", "l": "CC BY-SA 4.0", "d": "https://commons.wikimedia.org/wiki/File:Gibberd_Garden_chocolate_cake_Harlow_Essex_England.jpg"}, "coconut": {"f": "img/coconut.jpg", "a": "Lauren Toyota, John Diemer", "l": "CC BY-SA 3.0", "d": "https://commons.wikimedia.org/wiki/File:Hotforfoodblogcheesecake.jpg"}, "swirl": {"f": "img/swirl.jpg", "a": "Acabashi", "l": "CC BY-SA 4.0", "d": "https://commons.wikimedia.org/wiki/File:Chocolate_cheesecake_at_the_White_Hart_Inn,_Moreton,_Essex,_England.jpg"}};
+const PEOPLE=['Boris','Mimoza','Valentina','Kostadin'];
+const KEY='xmas-vote-v2';
+let store={who:'',by:{}};
+try{Object.assign(store,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const me={get name(){return store.who},get picks(){return store.by[store.who]??={}}};
+let all=[];           // saved votes: [{id,name,picks}]
+let db=null;
+const CKEY='xmas-counted-v1';
+let counted={};try{counted=JSON.parse(localStorage.getItem(CKEY)||'{}')}catch(e){}
+const saveCounted=()=>{try{localStorage.setItem(CKEY,JSON.stringify(counted))}catch(e){}};
+
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2600)};
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const picked=m=>store.who?[].concat(me.picks[m.id]||[]).filter(id=>m.dishes.some(d=>d[0]===id)):[];
+const savedOf=n=>counted[n]?{id:n.toLowerCase(),picks:counted[n].picks}:null;
+const isSaved=()=>{const v=savedOf(store.who||'-');return !!v&&JSON.stringify(v.picks||{})===JSON.stringify(me.picks)};
+
+function tally(){
+  const t={};
+  for(const n of PEOPLE){
+    const picks=n===store.who?me.picks:(savedOf(n)?.picks||{});
+    for(const m of MEALS)for(const d of [].concat(picks[m.id]||[]))(t[m.id+'/'+d]??=[]).push(n);
+  }
+  return t;
+}
+
+function render(){
+  const t=tally();
+  $('people').innerHTML=PEOPLE.map(n=>`<button type="button" data-p="${n}" aria-pressed="${n===store.who}">${n}${savedOf(n)?'<small>✓ voted</small>':''}</button>`).join('');
+  $('nav').innerHTML=MEALS.map(m=>`<a href="#${m.id}" class="${picked(m).length?'done':''}">${picked(m).length?'✓ ':''}${esc(m.title)}</a>`).join('')+'<a href="#tally">Count votes</a><a href="#shop">Shopping list</a>';
+  $('meals').innerHTML=MEALS.map(m=>{
+    const counts=m.dishes.map(d=>(t[m.id+'/'+d[0]]||[]).length);
+    const top=Math.max(...counts),total=counts.reduce((a,b)=>a+b,0);
+    return `<section id="${m.id}"><h2>${esc(m.title)}</h2><p class="sub">${esc(m.sub)}</p><div class="row">`+
+    m.dishes.map(([id,name,desc,time,eff,k,c,url,site],i)=>{
+      const on=picked(m).includes(id),names=t[m.id+'/'+id]||[],n=names.length;
+      return `<article class="card${on?' on':''}">${pic(id,k,c,name)}<div class="body">
+<h3>${esc(name)}</h3><p>${esc(desc)}</p>${typeof KID[id]==='string'?`<p class="kidno">${esc(KID[id])}</p>`:''}
+<ul class="ing">${(ING[id]||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<a class="rec" href="${url}" target="_blank" rel="noopener">Recipe: ${esc(site)} ↗</a>
+<div class="meta"><span>${esc(time)}</span><span>${esc(eff)}</span>${KID[id]===1?'<span class="kid">Kid-friendly</span>':''}${n&&n===top?'<span class="lead">Leading</span>':''}</div>
+<div class="bar"><i style="width:${total?Math.round(n/total*100):0}%"></i></div>
+<div class="who">${n?`${n} vote${n>1?'s':''}: ${names.map(esc).join(', ')}`:'No votes yet'}</div>
+<button class="vote" type="button" data-m="${m.id}" data-d="${id}" aria-pressed="${on}">${on?'✓ My pick':'Vote for this'}</button>
+</div></article>`}).join('')+`</div></section>`}).join('');
+  const done=MEALS.filter(m=>picked(m).length).length;
+  $('count').textContent=`${done} of ${MEALS.length} picked`;
+  const nv=PEOPLE.filter(savedOf).length;
+  $('state').textContent=!store.who?'Tap your name at the top first':done<MEALS.length?'Pick a dish for each meal, then send':'All picked: tap Send on WhatsApp';
+  $('tallystate').textContent=nv?`Counted so far: ${PEOPLE.filter(savedOf).join(', ')} (${nv} of 4).`:'No votes counted yet.';
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(waText());
+  renderShop(t);
+}
+
+function waText(){
+  const lines=MEALS.map(m=>{const p=picked(m).map(id=>m.dishes.find(d=>d[0]===id)[1]);return `${m.title}: ${p.length?p.join(' + '):'—'}`});
+  const code='XMAS-VOTE '+(store.who||'?')+' '+MEALS.filter(m=>picked(m).length).map(m=>m.id+'.'+picked(m)[0]).join(' ');
+  return `🎄 ${store.who||'My'} Christmas menu votes\n`+lines.join('\n')+`\n\n${code}`;
+}
+
+document.addEventListener('click',e=>{
+  const pb=e.target.closest('[data-p]');
+  if(pb){const n=pb.dataset.p;store.who=n;const sv=savedOf(n);if(sv&&!Object.keys(me.picks).length)store.by[n]=JSON.parse(JSON.stringify(sv.picks||{}));persist();render();toast('Hi '+n+'! Now pick your dishes');return}
+  const b=e.target.closest('.vote');if(!b)return;
+  if(!store.who){toast('Tap your name at the top first');window.scrollTo({top:0,behavior:'smooth'});return}
+  const m=MEALS.find(x=>x.id===b.dataset.m),d=b.dataset.d;
+  let p=picked(m);
+  if(p.includes(d))p=p.filter(x=>x!==d);
+  else{p.push(d);if(p.length>m.max)p=p.slice(-m.max)}
+  me.picks[m.id]=m.max===1?(p[0]||undefined):p;
+  if(m.max===1&&!p.length)delete me.picks[m.id];
+  persist();
+  const y=window.scrollY,sc=b.closest('.row').scrollLeft;
+  render();
+  window.scrollTo(0,y);document.querySelector('#'+m.id+' .row').scrollLeft=sc;
+  if(m.max===1&&p.length){const i=MEALS.indexOf(m);if(i<MEALS.length-1&&!picked(MEALS[i+1]).length)setTimeout(()=>toast('Nice! Next: '+MEALS[i+1].title),50)}
+});
+
+document.addEventListener('change',e=>{
+  const c=e.target.closest('input[data-k]');if(!c)return;
+  const k=c.dataset.k;TICK[k]=c.checked;c.parentElement.classList.toggle('got',c.checked);
+  try{localStorage.setItem('xmas-shop-v1',JSON.stringify(TICK))}catch(x){}
+  $('washop').href='https://wa.me/?text='+encodeURIComponent(shopText(tally()));
+});
+try{Object.assign(TICK,JSON.parse(localStorage.getItem('xmas-shop-v1')||'{}'))}catch(x){}
+$('copyshop').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(shopText(tally()));toast('Shopping list copied')}catch(x){toast('Copy is blocked here: use the WhatsApp button')}
+});
+
+/* snow and lights */
+{const sn=$('snow');
+ sn.innerHTML=Array.from({length:34},(_,i)=>`<span class="flake" style="left:${(i*37)%100}%;font-size:${10+(i*7)%14}px;animation-duration:${7+(i*13)%9}s;animation-delay:-${(i*17)%12}s;--dx:${(i%2?1:-1)*(10+(i*11)%30)}px">${i%3?'❄':'•'}</span>`).join('');
+ const L=$('lights');const draw=()=>{const w=L.clientWidth||375,n=Math.max(8,Math.round(w/46)),c=['#d32638','#f2b632','#3b82f6','#2fd27a','#e879f9'];
+  L.setAttribute('viewBox',`0 0 ${w} 46`);
+  let d=`M0 6`;for(let i=0;i<n;i++){const x0=i*w/n,x1=(i+1)*w/n;d+=` Q${(x0+x1)/2} 26 ${x1} 6`}
+  L.innerHTML=`<path d="${d}" stroke="#1b1b1b" stroke-width="2" fill="none"/>`+Array.from({length:n},(_,i)=>{const x=(i+.5)*w/n,y=16,col=c[i%5];
+   return `<g class="bulb" style="animation-delay:${(i%5)*.45}s"><rect x="${x-3}" y="${y-2}" width="6" height="5" fill="#444"/><ellipse cx="${x}" cy="${y+10}" rx="6" ry="9" fill="${col}"/><ellipse cx="${x}" cy="${y+10}" rx="12" ry="14" fill="${col}" opacity=".25"/></g>`}).join('')};
+ const ro=new ResizeObserver(draw);ro.observe(L);draw();}
+
+render();
+
+/* counting pasted WhatsApp votes */
+$('countbtn').addEventListener('click',()=>{
+  const txt=$('paste').value;const re=/XMAS-VOTE\s+(\w+)((?:\s+\w+\.\w+)*)/g;let m,n=0,names=[];
+  while((m=re.exec(txt))){
+    const who=PEOPLE.find(x=>x.toLowerCase()===m[1].toLowerCase());if(!who)continue;
+    const picks={};for(const pr of m[2].trim().split(/\s+/).filter(Boolean)){const [mid,did]=pr.split('.');const ml=MEALS.find(x=>x.id===mid);if(ml&&ml.dishes.some(d=>d[0]===did))picks[mid]=did}
+    counted[who]={picks,at:Date.now()};n++;if(!names.includes(who))names.push(who);
+  }
+  if(!n){toast('No votes found: paste the whole WhatsApp message');return}
+  saveCounted();$('paste').value='';render();toast('Counted: '+names.join(', '));
+});
+$('clearbtn').addEventListener('click',()=>{if(!Object.keys(counted).length)return;if(!confirm('Remove all counted votes from this phone?'))return;counted={};saveCounted();render();toast('Counted votes cleared')});
+render();
+}
+</script>
+</body>
+</html>
