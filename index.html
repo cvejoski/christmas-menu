@@ -237,7 +237,7 @@ const me={get name(){return store.who},get picks(){return store.by[store.who]??=
 let all=[];           // saved votes: [{id,name,picks}]
 let db=null;
 // Google Sheet web app that stores the votes (see google-sheet-script.gs)
-const API='__API_URL__';
+const API='https://script.google.com/macros/s/AKfycbwfbvRun1AOXcMMCG4RCAk6N55KwHkR-iQkxMc4v_lwISsVCk3XanuvxYmjIWHKDVlB/exec';
 const LIVE=/^https:\/\/script\.google\.com\//.test(API);
 let remote={},loaded=false;
 
@@ -295,7 +295,7 @@ async function load(){
   if(!LIVE)return;
   try{
     const r=await fetch(API+(API.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();
-    remote={};for(const n of PEOPLE)if(j.votes&&j.votes[n])remote[n]=j.votes[n];
+    remote={};for(const n of PEOPLE)if(j.votes&&j.votes[n]&&Object.keys(j.votes[n].picks||{}).length)remote[n]=j.votes[n];
     for(const k in (j.ticks||{}))TICK[k]=!!j.ticks[k];
     const sv=store.who&&savedOf(store.who);
     if(sv&&!Object.keys(me.picks).length){store.by[store.who]=JSON.parse(JSON.stringify(sv.picks||{}));persist()}
